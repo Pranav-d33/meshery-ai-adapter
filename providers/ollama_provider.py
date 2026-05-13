@@ -9,7 +9,6 @@ class OllamaProvider(BaseProvider):
         self.model = config["model"]
         self.temperature = config.get("temperature", 0.2)
         self.max_tokens = config.get("max_tokens", 2000)
-        self.request_timeout = config.get("request_timeout", 60.0)
 
     def complete(self, system_prompt: str, user_message: str) -> str:
         payload = {
@@ -27,7 +26,7 @@ class OllamaProvider(BaseProvider):
         response = httpx.post(
             f"{self.base_url}/api/chat",
             json=payload,
-            timeout=self.request_timeout,
+            timeout=60.0,
         )
         response.raise_for_status()
         return response.json()["message"]["content"]

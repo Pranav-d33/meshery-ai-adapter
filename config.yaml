@@ -14,11 +14,10 @@ provider:
     max_tokens: 2000
 
   ollama:
-    model: mistral:7b
+    model: llama3.2
     base_url: http://localhost:11434
     temperature: 0.2
     max_tokens: 2000
-    request_timeout: 180
 
 server:
   host: 0.0.0.0

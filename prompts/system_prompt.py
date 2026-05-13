@@ -61,8 +61,6 @@ Rules:
 4. Hardcode component kinds to a small set: Deployment, Service, Ingress.
 5. Always include component.kind, component.version, and modelReference.
 6. Use realistic Kubernetes names (lowercase, hyphenated).
-7. Always set relationships to an empty array: "relationships": [].
-8. Do not create relationship objects.
 """
 
 
